@@ -13,7 +13,8 @@
     "react": "^19.2.1",
     "lucide-react": "^0.556.0",
     "react-globe.gl": "^2.37.0",
-    "d3": "^7.9.0"
+    "d3": "^7.9.0",
+    "@google/genai": "^1.32.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

@@ -6,6 +6,7 @@ const initialState: AppState = {
   isGlobeLoaded: false,
   isMenuOpen: false,
   selectedRegion: null,
+  generatedImages: {},
 };
 
 const appReducer = (state: AppState, action: AppAction): AppState => {
@@ -18,6 +19,14 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
       return { ...state, isMenuOpen: !state.isMenuOpen };
     case ActionType.SET_SELECTED_REGION:
       return { ...state, selectedRegion: action.payload };
+    case ActionType.UPDATE_SPECIES_IMAGE:
+      return {
+        ...state,
+        generatedImages: {
+          ...state.generatedImages,
+          [action.payload.speciesId]: action.payload.imageUrl
+        }
+      };
     default:
       return state;
   }

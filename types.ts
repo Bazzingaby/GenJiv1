@@ -30,20 +30,24 @@ export interface AppState {
   isGlobeLoaded: boolean;
   isMenuOpen: boolean;
   selectedRegion: SelectedRegion | null;
+  // Cache for generated images
+  generatedImages: Record<string, string>; 
 }
 
 export enum ActionType {
   SET_TAB = 'SET_TAB',
   SET_GLOBE_LOADED = 'SET_GLOBE_LOADED',
   TOGGLE_MENU = 'TOGGLE_MENU',
-  SET_SELECTED_REGION = 'SET_SELECTED_REGION'
+  SET_SELECTED_REGION = 'SET_SELECTED_REGION',
+  UPDATE_SPECIES_IMAGE = 'UPDATE_SPECIES_IMAGE'
 }
 
 export type AppAction =
   | { type: ActionType.SET_TAB; payload: TabId }
   | { type: ActionType.SET_GLOBE_LOADED; payload: boolean }
   | { type: ActionType.TOGGLE_MENU }
-  | { type: ActionType.SET_SELECTED_REGION; payload: SelectedRegion | null };
+  | { type: ActionType.SET_SELECTED_REGION; payload: SelectedRegion | null }
+  | { type: ActionType.UPDATE_SPECIES_IMAGE; payload: { speciesId: string; imageUrl: string } };
 
 // --- SPECIES DATABASE TYPES ---
 
@@ -96,4 +100,5 @@ export interface Species {
   spiritForm: boolean;
   description: string;
   imageUrl?: string; // Optional URL override
+  generatedImage?: string; // Base64 from Gemini
 }
